@@ -334,7 +334,7 @@ async eliminarImagen(
       id,
     );
 
-this.servicesService.removeImage(
+return this.servicesService.removeImage(
   imageId,
   req.user,
 );
