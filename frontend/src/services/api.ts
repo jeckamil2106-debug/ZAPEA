@@ -8,19 +8,20 @@ export async function apiFetch(
 
 const token = localStorage.getItem("zapea_token");
 
+const headers = new Headers(options.headers);
+
+// FormData debe establecer su propio Content-Type con el boundary multipart.
+if (!(options.body instanceof FormData) && !headers.has("Content-Type")) {
+  headers.set("Content-Type", "application/json");
+}
+
+if (token && !headers.has("Authorization")) {
+  headers.set("Authorization", `Bearer ${token}`);
+}
+
 const response = await fetch(`${API_URL}${endpoint}`, {
   ...options,
-  headers: {
-    "Content-Type": "application/json",
-
-    ...(token
-      ? {
-          Authorization: `Bearer ${token}`,
-        }
-      : {}),
-
-    ...(options.headers || {}),
-  },
+  headers,
 });
 
   // Si el servidor rechaza la sesión
